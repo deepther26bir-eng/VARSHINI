@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout — PageTurner Books</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/checkout.js" defer></script>
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="cart.html">Cart</a> / <span>Checkout</span></nav>
+        <h1 id="checkout-title">Checkout</h1>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <!-- Empty-cart message -->
+        <div class="panel empty-state" id="checkout-empty" hidden>
+          <h2>Your cart is empty</h2>
+          <p class="muted">Add a few books before checking out.</p>
+          <a class="btn" href="books.html">Browse books</a>
+        </div>
+
+        <!-- Order confirmation -->
+        <div class="panel confirm" id="confirmation" hidden></div>
+
+        <!-- Checkout form -->
+        <div class="checkout-layout" id="checkout-main" hidden>
+          <form id="checkout-form" class="panel" novalidate>
+            <h2>Shipping details</h2>
+            <div class="form-row">
+              <div class="form-group"><label for="fullName">Full name</label><input id="fullName" name="fullName" type="text" autocomplete="name"></div>
+              <div class="form-group"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+1 555 123 4567"></div>
+              <div class="form-group">
+                <label for="country">Country</label>
+                <select id="country" name="country" autocomplete="country-name">
+                  <option value="">Select country</option>
+                  <option>India</option><option>United States</option><option>United Kingdom</option>
+                  <option>Canada</option><option>Australia</option><option>Germany</option>
+                  <option>France</option><option>Singapore</option><option>United Arab Emirates</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group"><label for="address">Street address</label><input id="address" name="address" type="text" autocomplete="street-address"></div>
+            <div class="form-row">
+              <div class="form-group"><label for="city">City</label><input id="city" name="city" type="text" autocomplete="address-level2"></div>
+              <div class="form-group"><label for="state">State / region</label><input id="state" name="state" type="text" autocomplete="address-level1"></div>
+            </div>
+            <div class="form-group" style="max-width:240px"><label for="zip">Postal code</label><input id="zip" name="zip" type="text" autocomplete="postal-code"></div>
+
+            <h2 style="margin-top:28px">Payment</h2>
+            <div class="pay-box selected" id="box-card">
+              <label class="radio-card"><input type="radio" name="payment" value="card" checked> Credit / debit card</label>
+              <div id="card-fields" style="margin-top:12px">
+                <div class="form-group"><label for="cardName">Name on card</label><input id="cardName" name="cardName" type="text" autocomplete="cc-name"></div>
+                <div class="form-group"><label for="cardNumber">Card number</label><input id="cardNumber" name="cardNumber" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="4242 4242 4242 4242" maxlength="23"></div>
+                <div class="form-row">
+                  <div class="form-group"><label for="cardExpiry">Expiry (MM/YY)</label><input id="cardExpiry" name="cardExpiry" type="text" inputmode="numeric" autocomplete="cc-exp" placeholder="08/29" maxlength="5"></div>
+                  <div class="form-group"><label for="cardCvv">CVV</label><input id="cardCvv" name="cardCvv" type="password" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4"></div>
+                </div>
+                <p class="muted" style="font-size:.85rem;margin:0">Demo only: card details are checked in your browser and never stored or sent anywhere.</p>
+              </div>
+            </div>
+            <div class="pay-box" id="box-cod">
+              <label class="radio-card"><input type="radio" name="payment" value="cod"> Cash on delivery</label>
+            </div>
+
+            <button type="submit" class="btn btn-lg btn-block" id="place-order" style="margin-top:18px">Place order</button>
+          </form>
+
+          <aside class="panel summary" aria-label="Order summary">
+            <h2>Your order</h2>
+            <div id="mini-items"></div>
+            <div id="mini-totals" style="margin-top:10px"></div>
+            <a href="cart.html" style="font-size:.9rem">← Edit cart</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>

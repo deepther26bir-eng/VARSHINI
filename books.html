@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All Books — PageTurner Books</title>
+  <meta name="description" content="Browse and filter the full PageTurner Books catalogue by category, price and rating.">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/books.js" defer></script>
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span>Books</span></nav>
+        <h1>All books</h1>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container catalog">
+        <!-- Filters -->
+        <aside aria-label="Filters">
+          <details class="filters panel" id="filters" open>
+            <summary>Filters</summary>
+
+            <div class="form-group">
+              <label for="f-search">Search</label>
+              <input type="search" id="f-search" placeholder="Title, author or category" autocomplete="off">
+            </div>
+
+            <fieldset>
+              <legend>Category</legend>
+              <div id="f-categories"></div>
+            </fieldset>
+
+            <div class="form-group">
+              <label for="f-price">Max price: <output id="f-price-out" for="f-price"></output></label>
+              <input type="range" id="f-price" min="5" step="1">
+            </div>
+
+            <div class="form-group">
+              <label for="f-rating">Minimum rating</label>
+              <select id="f-rating">
+                <option value="0">Any rating</option>
+                <option value="4">4.0 &amp; up</option>
+                <option value="4.5">4.5 &amp; up</option>
+                <option value="4.7">4.7 &amp; up</option>
+              </select>
+            </div>
+
+            <button type="button" class="btn btn-outline btn-block" id="f-clear">Clear filters</button>
+          </details>
+        </aside>
+
+        <!-- Results -->
+        <div>
+          <div class="toolbar">
+            <p id="count" aria-live="polite"></p>
+            <div>
+              <label class="sr-only" for="f-sort">Sort by</label>
+              <select id="f-sort">
+                <option value="featured">Sort: Featured</option>
+                <option value="price-asc">Price: low to high</option>
+                <option value="price-desc">Price: high to low</option>
+                <option value="rating">Top rated</option>
+                <option value="newest">Newest first</option>
+                <option value="title">Title: A to Z</option>
+              </select>
+            </div>
+          </div>
+          <div class="book-grid" id="results"></div>
+          <nav class="pagination" id="pagination" aria-label="Pagination"></nav>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>

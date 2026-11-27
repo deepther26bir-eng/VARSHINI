@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Account — PageTurner Books</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/account.js" defer></script>
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="container" style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+        <div>
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span>My account</span></nav>
+          <h1 id="welcome">My account</h1>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="logout-btn">Log out</button>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab active" role="tab" data-tab="orders" aria-selected="true">My orders</button>
+          <button type="button" class="tab" role="tab" data-tab="wishlist" aria-selected="false">Wishlist</button>
+          <button type="button" class="tab" role="tab" data-tab="profile" aria-selected="false">Profile &amp; password</button>
+        </div>
+
+        <div id="tab-orders" role="tabpanel"></div>
+
+        <div id="tab-wishlist" role="tabpanel" hidden></div>
+
+        <div id="tab-profile" role="tabpanel" hidden>
+          <div class="two-col">
+            <form class="panel" id="profile-form" novalidate>
+              <h2>Profile</h2>
+              <div id="profile-alert" role="status"></div>
+              <div class="form-group"><label for="p-name">Full name</label><input id="p-name" name="name" type="text" autocomplete="name"></div>
+              <div class="form-group"><label for="p-email">Email</label><input id="p-email" name="email" type="email" disabled></div>
+              <button class="btn" type="submit">Save changes</button>
+            </form>
+
+            <form class="panel" id="password-form" novalidate>
+              <h2>Change password</h2>
+              <div id="password-alert" role="status"></div>
+              <div class="form-group"><label for="pw-current">Current password</label><input id="pw-current" name="current" type="password" autocomplete="current-password"></div>
+              <div class="form-group"><label for="pw-new">New password (min. 6 characters)</label><input id="pw-new" name="password" type="password" autocomplete="new-password"></div>
+              <div class="form-group"><label for="pw-confirm">Confirm new password</label><input id="pw-confirm" name="confirm" type="password" autocomplete="new-password"></div>
+              <button class="btn" type="submit">Update password</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>

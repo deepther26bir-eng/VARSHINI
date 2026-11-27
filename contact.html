@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Us — PageTurner Books</title>
+  <meta name="description" content="Questions about an order or a book? Get in touch with the PageTurner Books team.">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/contact.js" defer></script>
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span>Contact</span></nav>
+        <h1>Contact us</h1>
+        <p class="muted">Questions about an order or a book? Send us a message.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container contact-grid">
+        <form class="panel" id="contact-form" novalidate>
+          <h2>Send a message</h2>
+          <div id="contact-alert" role="status"></div>
+          <div class="form-row">
+            <div class="form-group"><label for="c-name">Your name</label><input id="c-name" name="name" type="text" autocomplete="name"></div>
+            <div class="form-group"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email"></div>
+          </div>
+          <div class="form-group">
+            <label for="c-subject">Subject</label>
+            <select id="c-subject" name="subject">
+              <option value="">Choose a topic</option>
+              <option>Order status</option>
+              <option>Returns &amp; refunds</option>
+              <option>Book recommendation</option>
+              <option>Website feedback</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="form-group"><label for="c-message">Message</label><textarea id="c-message" name="message"></textarea></div>
+          <button class="btn" type="submit">Send message</button>
+        </form>
+
+        <div>
+          <div class="panel" style="margin-bottom:20px">
+            <h3>Get in touch</h3>
+            <p style="margin:0 0 6px"><strong>Email:</strong> <a href="mailto:hello@pageturner.example">hello@pageturner.example</a></p>
+            <p style="margin:0 0 6px"><strong>Phone:</strong> +1 (555) 010-2030</p>
+            <p style="margin:0 0 6px"><strong>Hours:</strong> Mon–Fri, 9am–6pm</p>
+            <p class="muted" style="margin:0">12 Library Lane, Booktown</p>
+          </div>
+
+          <div class="panel" id="faq">
+            <h3>Frequently asked questions</h3>
+            <details class="faq"><summary>How long does delivery take?</summary><p>Most orders arrive within 3–7 business days.</p></details>
+            <details class="faq"><summary>Can I return a book?</summary><p>Yes. Unused books can be returned within 30 days of delivery for a full refund.</p></details>
+            <details class="faq"><summary>When is shipping free?</summary><p>Orders over $35 (after discounts) ship free; otherwise a flat $4.99 applies.</p></details>
+            <details class="faq"><summary>Do you have discount codes?</summary><p>Yes, try <strong>WELCOME10</strong> for 10% off at checkout.</p></details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>
